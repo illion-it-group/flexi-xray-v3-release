@@ -1,3 +1,24 @@
+# 3.0.6.1
+
+Flexi XRay v3 now works without administrator rights (FMC-4796). An elevated agent works as before.
+
+- Settings, the machine ID file and downloads moved to `C:\ProgramData\Flexi-Dent\XRay` (administrators write, users read). Logs moved to each user's `%LocalAppData%\Flexi-Dent\XRay\logs`. The first elevated start copies the old install-folder files once and never changes them.
+- A standard user's setting changes last until the agent restarts. The Settings tab shows the config file, its mode and the log folder.
+- The installer registers the `flexi`, `xrayproxy` and `flexiv3` links for every user (`HKLM\Software\Classes`) and creates the machine ID when it is missing.
+- New installer switches: `/NOADMIN` and `/ADMIN` (sticky) and `/NOAUTOUPDATE` and `/AUTOUPDATE` (write `machine-policy.ini`).
+- A non-elevated agent never downloads updates. It shows a notice at most once a day.
+- A link opened without administrator rights now reaches an agent that already runs as administrator (same Windows user). Starting the agent as administrator while a standard-user agent runs, or while the running agent cannot be reached, shows a message.
+- X-ray program launch failures that used to be silent now show a message that names the fix: administrator rights needed, approval cancelled, exchange folder not writable or missing, program not found, program still open. Old-format links show the not-registered, configuration, network and machine-ID errors too.
+- Sidexis no longer opens on the previous patient when its handoff file cannot be written. TW is not restarted when the open copy cannot be closed.
+- Fixed crashes when the log folder or working folder is not writable, and the NNT handler crashing on its first log line.
+- At most one message box per click. In sync mode, the folder watcher is now set up after a failed program start too, so images saved after opening the program by hand are still uploaded.
+- Fixed Oriswin launches when a patient name contains a quote character, and the Carestream folder argument when the patient ID is empty.
+- Machine-ID problems are logged and sent to Sentry with an `error_code` tag (`MachineIdMissing`, `MachineIdBlank`, `MachineIdUnreadable`).
+- A config file that cannot be read no longer resets the clinic's settings on disk.
+- Built with Inno Setup 6.7.3 (3.0.5: 6.5.1).
+
+---
+
 # 3.0.5.0
 
 - Fixed UI freeze during Sidexis launch when writing to slow or unavailable network paths.
